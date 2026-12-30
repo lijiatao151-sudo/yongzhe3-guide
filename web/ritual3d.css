@@ -1,0 +1,1485 @@
+/* ==========================================================================
+   勇者之章Ⅲ · 3D 仪式编排台 —— ritual3d.css（G2）
+   --------------------------------------------------------------------------
+   作用域：只新增 r3d- 前缀类与 #ritual-3d-root，不触碰 G1 的 .ritual-* 样式。
+   依赖：web/style.css 的 :root 变量仅作 fallback；本文件可独立成立。
+   主题：默认暗色（与现站一致）。另支持 [data-theme="dark"] 显式重申，
+         并预留 [data-theme="light"] 的局部变量覆盖（不改全局）。
+   --------------------------------------------------------------------------
+   断点速查
+     > 900px   桌面两栏：左 3D 视口 + 工具栏，右 340px 编排栏（栏内滚动）
+     ≤ 900px   单列：视口 → 工具栏 → 步骤/时间轴/槽位列表/证据（页面自然滚动）
+     ≤ 640px   紧凑内边距；操作按钮可换行；证据/表格仍可横向滚动但不撑破页面
+     ≤ 420px   工具条控件尽量占满整行
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 设计令牌（局部作用域，不写 :root）
+   ========================================================================== */
+#ritual-3d-root {
+  /* —— 暗色（默认，对齐 web/style.css 的 :root） —— */
+  color-scheme: dark;
+  --r3d-bg-0: #060910;
+  --r3d-bg-1: #0a0f1c;
+  --r3d-panel: #0f1628;
+  --r3d-panel-2: #131c31;
+  --r3d-panel-3: #18233b;
+  --r3d-ink: #ece5d3;
+  --r3d-ink-2: #c9c3b4;
+  --r3d-dim: #9ba5b9;
+  --r3d-muted: #707c92;
+  --r3d-line: rgba(147, 166, 207, .17);
+  --r3d-line-strong: rgba(160, 180, 220, .28);
+  --r3d-line-gold: rgba(232, 196, 127, .32);
+  --r3d-gold: #e8c47f;
+  --r3d-gold-2: #ffe3a8;
+  --r3d-gold-3: #b08a4f;
+  --r3d-gold-soft: rgba(232, 196, 127, .1);
+  --r3d-teal: #79d8c6;
+  --r3d-rose: #e58787;
+  --r3d-green: #8ed7a1;
+  --r3d-blue: #84b6f0;
+  --r3d-violet: #b0a2f2;
+
+  /* —— 形状与字体 —— */
+  --r3d-radius: 14px;
+  --r3d-radius-sm: 10px;
+  --r3d-font-body: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  --r3d-font-display: "Palatino Linotype", "Book Antiqua", Palatino, "KaiTi", "STKaiti", "Kaiti SC", Georgia, "Microsoft YaHei", serif;
+  --r3d-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+
+  /* —— 主题相关表面 / 阴影 / 控件 —— */
+  --r3d-panel-grad: linear-gradient(160deg, rgba(22, 32, 54, .92), rgba(9, 14, 27, .94));
+  --r3d-stage-bg:
+    radial-gradient(120% 92% at 50% 0%, rgba(58, 94, 148, .34), transparent 62%),
+    radial-gradient(70% 58% at 50% 100%, rgba(232, 196, 127, .13), transparent 70%),
+    linear-gradient(180deg, #0a1122 0%, #070c17 68%, #050810 100%);
+  --r3d-grid-line: rgba(160, 185, 230, .055);
+  --r3d-vignette: rgba(3, 6, 12, .58);
+  --r3d-elev-1: rgba(255, 255, 255, .04);
+  --r3d-hover: rgba(255, 255, 255, .055);
+  --r3d-field-bg: rgba(7, 11, 22, .78);
+  --r3d-btn-bg: linear-gradient(180deg, rgba(28, 40, 64, .9), rgba(13, 20, 36, .94));
+  --r3d-btn-hover-bg: linear-gradient(180deg, rgba(40, 55, 84, .96), rgba(19, 28, 47, .96));
+  --r3d-btn-hover-border: rgba(232, 196, 127, .55);
+  --r3d-btn-active-bg: linear-gradient(180deg, rgba(232, 196, 127, .22), rgba(232, 196, 127, .08));
+  --r3d-thumb-border: #0a0f1c;
+  --r3d-range-track: linear-gradient(90deg, #8f6c38 0%, #e8c47f 55%, #ffe3a8 100%);
+  --r3d-range-thumb: radial-gradient(circle at 35% 30%, #fff6dd, #e8c47f 62%, #a77f45);
+  --r3d-note-gold-bg: rgba(232, 196, 127, .075);
+  --r3d-note-teal-bg: rgba(121, 216, 198, .07);
+  --r3d-shadow: 0 22px 48px -30px rgba(0, 0, 0, .9);
+  --r3d-stage-shadow: 0 28px 56px -36px rgba(0, 0, 0, .95);
+  --r3d-code-bg: rgba(255, 255, 255, .045);
+  --r3d-table-stripe: rgba(255, 255, 255, .018);
+  --r3d-th-bg: #131c31;
+  --r3d-scroll-thumb: rgba(160, 180, 220, .28);
+
+  /* —— 根容器 —— */
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--r3d-ink);
+  font-family: var(--r3d-font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: left;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 显式声明暗色（暗色同时是默认值；这层保证 [data-theme="dark"] 下一定回到暗色） */
+[data-theme="dark"] #ritual-3d-root {
+  color-scheme: dark;
+  --r3d-ink: #ece5d3;
+  --r3d-ink-2: #c9c3b4;
+  --r3d-dim: #9ba5b9;
+  --r3d-gold: #e8c47f;
+  --r3d-gold-2: #ffe3a8;
+  --r3d-teal: #79d8c6;
+  --r3d-line: rgba(147, 166, 207, .17);
+  --r3d-line-strong: rgba(160, 180, 220, .28);
+  --r3d-line-gold: rgba(232, 196, 127, .32);
+}
+
+/* 预留浅色主题（仅本地变量覆盖，不影响站内其他模块；如需启用给祖先加 data-theme="light"） */
+[data-theme="light"] #ritual-3d-root {
+  color-scheme: light;
+  --r3d-bg-0: #f6f1e7;
+  --r3d-bg-1: #fbf8f1;
+  --r3d-panel: #fffdf8;
+  --r3d-panel-2: #f7f1e4;
+  --r3d-panel-3: #efe6d3;
+  --r3d-ink: #2b2416;
+  --r3d-ink-2: #493f2e;
+  --r3d-dim: #5d5340;
+  --r3d-muted: #7a705d;
+  --r3d-line: rgba(90, 72, 40, .18);
+  --r3d-line-strong: rgba(90, 72, 40, .3);
+  --r3d-line-gold: rgba(160, 120, 50, .42);
+  --r3d-gold: #8a6417;
+  --r3d-gold-2: #6f4f0d;
+  --r3d-gold-3: #a9812f;
+  --r3d-gold-soft: rgba(176, 138, 79, .14);
+  --r3d-teal: #1d6f63;
+  --r3d-rose: #a33b3b;
+  --r3d-green: #2c6b3f;
+  --r3d-blue: #2b5c98;
+  --r3d-violet: #5a49a8;
+  --r3d-panel-grad: linear-gradient(160deg, rgba(255, 253, 247, .97), rgba(245, 238, 224, .97));
+  --r3d-stage-bg:
+    radial-gradient(120% 92% at 50% 0%, rgba(196, 178, 135, .42), transparent 62%),
+    radial-gradient(70% 58% at 50% 100%, rgba(160, 128, 60, .18), transparent 70%),
+    linear-gradient(180deg, #f7f2e6 0%, #efe6d3 68%, #e9dfc8 100%);
+  --r3d-grid-line: rgba(120, 95, 50, .1);
+  --r3d-vignette: rgba(92, 70, 30, .16);
+  --r3d-elev-1: rgba(90, 72, 40, .055);
+  --r3d-hover: rgba(90, 72, 40, .07);
+  --r3d-field-bg: #fffdf8;
+  --r3d-btn-bg: linear-gradient(180deg, #fffdf8, #f2ead9);
+  --r3d-btn-hover-bg: linear-gradient(180deg, #ffffff, #f6efe0);
+  --r3d-btn-hover-border: rgba(138, 100, 23, .55);
+  --r3d-btn-active-bg: linear-gradient(180deg, rgba(176, 138, 79, .24), rgba(176, 138, 79, .1));
+  --r3d-thumb-border: #fffdf8;
+  --r3d-range-track: linear-gradient(90deg, #a9812f 0%, #d4a95c 55%, #e8c47f 100%);
+  --r3d-range-thumb: radial-gradient(circle at 35% 30%, #fff8e6, #d9b272 62%, #9a743c);
+  --r3d-note-gold-bg: rgba(176, 138, 79, .1);
+  --r3d-note-teal-bg: rgba(29, 111, 99, .08);
+  --r3d-shadow: 0 16px 34px -26px rgba(90, 70, 30, .4);
+  --r3d-stage-shadow: 0 24px 44px -32px rgba(90, 70, 30, .45);
+  --r3d-code-bg: rgba(90, 72, 40, .07);
+  --r3d-table-stripe: rgba(90, 72, 40, .035);
+  --r3d-th-bg: #f1e8d5;
+  --r3d-scroll-thumb: rgba(90, 72, 40, .32);
+}
+
+/* 局部重置：只作用于 #ritual-3d-root 内部 */
+#ritual-3d-root *,
+#ritual-3d-root *::before,
+#ritual-3d-root *::after { box-sizing: border-box; }
+#ritual-3d-root [hidden] { display: none !important; }
+#ritual-3d-root ::selection { background: rgba(232, 196, 127, .3); color: var(--r3d-ink); }
+
+/* 键盘焦点：清晰的 2px 金色描边（不依赖全局 :focus-visible） */
+#ritual-3d-root :focus-visible {
+  outline: 2px solid var(--r3d-gold-2);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+#ritual-3d-root .r3d-slot-item:focus-visible,
+#ritual-3d-root .r3d-btn:focus-visible,
+#ritual-3d-root .r3d-step:focus-visible { outline-offset: 1px; }
+
+/* ==========================================================================
+   2. 外壳 / 两栏布局
+   ========================================================================== */
+#ritual-3d-root #ritual-3d-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#ritual-3d-root .r3d-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(272px, 340px);
+  gap: 14px 16px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#ritual-3d-root .r3d-layout > * { min-width: 0; }
+#ritual-3d-root .r3d-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#ritual-3d-root .r3d-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(78vh, 760px);
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-self: start;
+  border: 1px solid var(--r3d-line);
+  border-radius: var(--r3d-radius);
+  background: var(--r3d-panel-grad);
+  box-shadow: var(--r3d-shadow), inset 0 1px 0 rgba(255, 255, 255, .04);
+  scrollbar-width: thin;
+  scrollbar-color: var(--r3d-scroll-thumb) transparent;
+}
+
+/* 状态视觉（显隐由 JS 的 hidden 属性控制，这里只做外观，不 display:none） */
+#ritual-3d-root #ritual-3d-shell[data-state="loading"] { cursor: progress; }
+#ritual-3d-root #ritual-3d-shell[data-state="error"] .r3d-loader {
+  border-color: rgba(229, 135, 135, .45);
+  color: var(--r3d-ink-2);
+}
+#ritual-3d-root #ritual-3d-shell[data-state="fallback"] .r3d-stage { cursor: default; }
+
+/* ==========================================================================
+   3. 3D 舞台 / 画布 / 标签覆盖层
+   ========================================================================== */
+#ritual-3d-root .r3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 360px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--r3d-line-gold);
+  border-radius: calc(var(--r3d-radius) + 2px);
+  background: var(--r3d-stage-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), var(--r3d-stage-shadow);
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* 背景网格 + 纵深暗角（在画布下方；画布若有透明底可透出氛围） */
+#ritual-3d-root .r3d-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--r3d-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--r3d-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(74% 64% at 50% 46%, #000 18%, transparent 82%);
+  mask-image: radial-gradient(74% 64% at 50% 46%, #000 18%, transparent 82%);
+}
+#ritual-3d-root .r3d-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(102% 92% at 50% 44%, transparent 54%, var(--r3d-vignette) 100%);
+}
+
+#ritual-3d-root #ritual-3d-canvas,
+#ritual-3d-root .r3d-stage canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#ritual-3d-root .r3d-stage:active,
+#ritual-3d-root .r3d-stage.is-dragging,
+#ritual-3d-root .r3d-stage[data-dragging="true"] { cursor: grabbing; }
+#ritual-3d-root .r3d-stage:active canvas,
+#ritual-3d-root .r3d-stage.is-dragging canvas,
+#ritual-3d-root .r3d-stage[data-dragging="true"] canvas { cursor: grabbing; }
+#ritual-3d-root .r3d-stage:focus-within {
+  border-color: var(--r3d-gold);
+  box-shadow: 0 0 0 3px rgba(232, 196, 127, .16), inset 0 1px 0 rgba(255, 255, 255, .06), var(--r3d-stage-shadow);
+}
+#ritual-3d-root #ritual-3d-canvas:focus-visible,
+#ritual-3d-root .r3d-stage canvas:focus-visible {
+  outline: 2px solid var(--r3d-gold-2);
+  outline-offset: -4px;
+  border-radius: 12px;
+  background: transparent;
+}
+
+/* —— 标签覆盖层 ——
+   JS 只写 .r3d-label 的 inline left/top（百分比），可选 opacity；
+   位移由 CSS 负责：translate -50% -100%，让标签浮在锚点上方。
+   若锚点太靠上，可给标签加 .is-below（或 data-placement="below"）翻到下方。 */
+#ritual-3d-root .r3d-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+#ritual-3d-root .r3d-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(220px, 56%);
+  padding: 3px 7px 3px 3px;
+  border: 1px solid rgba(232, 196, 127, .42);
+  border-radius: 9px;
+  background: rgba(7, 11, 21, .92);
+  color: #f4eee0;
+  font-family: var(--r3d-font-body);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: left;
+  text-shadow: none;
+  translate: -50% -100%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
+  pointer-events: none;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease;
+  will-change: transform;
+}
+#ritual-3d-root .r3d-label.is-below,
+#ritual-3d-root .r3d-label[data-placement="below"] { translate: -50% 10px; }
+#ritual-3d-root .r3d-label.is-active {
+  z-index: 3;
+  border-color: #ffe3a8;
+  background: rgba(45, 34, 13, .97);
+  color: #ffe3a8;
+  box-shadow: 0 0 0 2px rgba(232, 196, 127, .28), 0 10px 22px rgba(0, 0, 0, .6);
+}
+#ritual-3d-root .r3d-label-no {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe9b8, #d9b06a);
+  color: #201708;
+  font-family: var(--r3d-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: none;
+}
+#ritual-3d-root .r3d-label-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #f4eee0;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+#ritual-3d-root .r3d-label-qty {
+  flex: none;
+  color: #ffe3a8;
+  font-family: var(--r3d-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#ritual-3d-root .r3d-label.is-active .r3d-label-name { color: #ffe3a8; }
+/* 底座标签（v9.1）：小字青灰、无编号，贴在结构底座下方，与材料标签区分 */
+#ritual-3d-root .r3d-struct-label {
+  z-index: 0;
+  padding: 1px 6px;
+  border-color: rgba(110, 190, 185, .45);
+  border-radius: 6px;
+  background: rgba(8, 26, 28, .88);
+  color: #bfe6e0;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  translate: -50% 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+}
+
+/* ==========================================================================
+   4. 工具条与控件
+   ========================================================================== */
+#ritual-3d-root .r3d-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--r3d-line);
+  border-radius: var(--r3d-radius);
+  background: var(--r3d-panel-grad);
+  box-shadow: var(--r3d-shadow), inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+#ritual-3d-root .r3d-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+#ritual-3d-root .r3d-toolbar-row > * { min-width: 0; max-width: 100%; }
+
+/* 工具条里不带类的说明文字 / label 文案：低优先级，任何类都能覆盖它 */
+:where(#ritual-3d-root .r3d-toolbar-row > span:not([class])) {
+  color: var(--r3d-dim);
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+#ritual-3d-root .r3d-toolbar-row > label,
+#ritual-3d-root .r3d-toolbar-row > .r3d-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--r3d-dim);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 所有按钮至少 40px 高（点击目标） */
+#ritual-3d-root button { min-height: 40px; }
+#ritual-3d-root .r3d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--r3d-line-strong);
+  border-radius: 10px;
+  background: var(--r3d-btn-bg);
+  color: var(--r3d-ink-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+#ritual-3d-root .r3d-btn:hover {
+  border-color: var(--r3d-btn-hover-border);
+  background: var(--r3d-btn-hover-bg);
+  color: var(--r3d-gold-2);
+}
+#ritual-3d-root .r3d-btn:active { transform: translateY(1px); }
+#ritual-3d-root .r3d-btn.is-active,
+#ritual-3d-root .r3d-btn[aria-pressed="true"],
+#ritual-3d-root .r3d-btn[aria-current="true"] {
+  border-color: var(--r3d-gold);
+  background: var(--r3d-btn-active-bg);
+  color: var(--r3d-gold-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(232, 196, 127, .12);
+  font-weight: 600;
+}
+#ritual-3d-root .r3d-btn.is-primary,
+#ritual-3d-root .r3d-btn.is-gold {
+  border-color: #f6dc9f;
+  background: linear-gradient(180deg, #ffe5aa, #e6c07a 55%, #c99b54);
+  color: #1c1609;
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 0 8px 22px -12px rgba(214, 170, 92, .55), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+#ritual-3d-root .r3d-btn.is-primary:hover,
+#ritual-3d-root .r3d-btn.is-gold:hover {
+  border-color: #fff0c8;
+  background: linear-gradient(180deg, #ffecbb, #ecc885 55%, #d2a45c);
+  color: #1c1609;
+  filter: brightness(1.03);
+}
+#ritual-3d-root .r3d-btn:disabled,
+#ritual-3d-root .r3d-btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  filter: saturate(.55);
+  box-shadow: none;
+  transform: none;
+}
+#ritual-3d-root .r3d-btn:disabled:hover,
+#ritual-3d-root .r3d-btn[aria-disabled="true"]:hover {
+  border-color: var(--r3d-line-strong);
+  background: var(--r3d-btn-bg);
+  color: var(--r3d-ink-2);
+}
+
+/* 下拉选择 */
+#ritual-3d-root .r3d-select {
+  min-height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 30px 6px 10px;
+  border: 1px solid var(--r3d-line-strong);
+  border-radius: 10px;
+  background-color: var(--r3d-field-bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--r3d-gold) 50%),
+    linear-gradient(135deg, var(--r3d-gold) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--r3d-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+#ritual-3d-root .r3d-select:hover { border-color: var(--r3d-btn-hover-border); }
+#ritual-3d-root .r3d-select option { background: var(--r3d-bg-1); color: var(--r3d-ink); }
+#ritual-3d-root .r3d-select:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 复选 / 单选（label 包裹，点击区 40px 高） */
+#ritual-3d-root .r3d-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--r3d-ink-2);
+  font-size: 12.5px;
+  line-height: 1.35;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+#ritual-3d-root .r3d-check:hover { background: var(--r3d-hover); color: var(--r3d-ink); }
+#ritual-3d-root .r3d-check input[type="checkbox"],
+#ritual-3d-root .r3d-check input[type="radio"],
+#ritual-3d-root input[type="checkbox"],
+#ritual-3d-root input[type="radio"] {
+  accent-color: var(--r3d-gold);
+  /* 触控目标 ≥24px（WCAG 2.2 AA / a11y 检查阈值）；外层 label 仍为 40px 高 */
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+#ritual-3d-root .r3d-check:has(input:focus-visible) {
+  outline: 2px solid var(--r3d-gold-2);
+  outline-offset: 2px;
+}
+
+/* 滑块（原生 range 跨浏览器；外框 40px 高便于触屏） */
+#ritual-3d-root .r3d-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 160px;
+  width: 100%;
+  min-width: 120px;
+  max-width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--r3d-gold);
+  touch-action: pan-y;
+}
+#ritual-3d-root .r3d-range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--r3d-range-track);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .45);
+}
+#ritual-3d-root .r3d-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 2px solid var(--r3d-thumb-border);
+  border-radius: 50%;
+  background: var(--r3d-range-thumb);
+  box-shadow: 0 0 0 2px rgba(232, 196, 127, .32), 0 4px 10px rgba(0, 0, 0, .5);
+  cursor: grab;
+}
+#ritual-3d-root .r3d-range::-webkit-slider-thumb:active { cursor: grabbing; }
+#ritual-3d-root .r3d-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--r3d-range-track);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .45);
+}
+#ritual-3d-root .r3d-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--r3d-thumb-border);
+  border-radius: 50%;
+  background: var(--r3d-range-thumb);
+  box-shadow: 0 0 0 2px rgba(232, 196, 127, .32), 0 4px 10px rgba(0, 0, 0, .5);
+  cursor: grab;
+}
+#ritual-3d-root .r3d-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--r3d-gold);
+}
+#ritual-3d-root .r3d-range:focus-visible { outline-offset: 2px; border-radius: 10px; }
+#ritual-3d-root .r3d-range:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ==========================================================================
+   5. 步骤 / 步骤说明 / 提示 / 时间轴
+   ========================================================================== */
+#ritual-3d-root .r3d-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#ritual-3d-root .r3d-steps > li { min-width: 0; max-width: 100%; list-style: none; }
+#ritual-3d-root .r3d-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--r3d-line);
+  border-radius: 9px;
+  background: var(--r3d-field-bg);
+  color: var(--r3d-ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+#ritual-3d-root .r3d-step:hover {
+  border-color: rgba(232, 196, 127, .48);
+  background: var(--r3d-hover);
+  color: var(--r3d-ink);
+}
+#ritual-3d-root .r3d-step.is-active,
+#ritual-3d-root .r3d-step[aria-current="step"],
+#ritual-3d-root .r3d-step[aria-selected="true"] {
+  border-color: var(--r3d-gold);
+  background: var(--r3d-btn-active-bg);
+  color: var(--r3d-gold-2);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(232, 196, 127, .18), 0 4px 14px -8px rgba(232, 196, 127, .35);
+}
+#ritual-3d-root .r3d-step:disabled,
+#ritual-3d-root .r3d-step[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+#ritual-3d-root .r3d-step:disabled:hover,
+#ritual-3d-root .r3d-step[aria-disabled="true"]:hover {
+  border-color: var(--r3d-line);
+  background: var(--r3d-field-bg);
+  color: var(--r3d-ink-2);
+}
+
+/* 步骤说明卡：#r3d-step-label / #r3d-step-desc / #r3d-status */
+#ritual-3d-root .r3d-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--r3d-line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(18, 27, 46, .74), rgba(9, 14, 26, .66));
+}
+[data-theme="light"] #ritual-3d-root .r3d-step-head { background: var(--r3d-btn-bg); }
+#ritual-3d-root #r3d-step-label {
+  order: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--r3d-gold-2);
+  font-family: var(--r3d-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root #r3d-step-desc {
+  order: 3;
+  flex: 1 1 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--r3d-ink-2);
+  font-size: 12.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root #r3d-status {
+  order: 2;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1px 8px;
+  border: 1px solid rgba(121, 216, 198, .24);
+  border-radius: 999px;
+  background: rgba(121, 216, 198, .08);
+  color: var(--r3d-teal);
+  font-family: var(--r3d-font-mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root #r3d-status:empty { display: none; }
+
+/* 时间轴（步进 / 播放 / 速度） */
+#ritual-3d-root .r3d-timeline-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--r3d-line);
+  border-radius: 12px;
+  background: var(--r3d-field-bg);
+}
+#ritual-3d-root .r3d-timeline-wrap .r3d-range { flex: 1 1 150px; }
+:where(#ritual-3d-root .r3d-timeline-wrap > span:not([class])) {
+  color: var(--r3d-dim);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* 提示 / 层视图说明 / 推荐与顺序说明 */
+#ritual-3d-root .r3d-hint {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  color: var(--r3d-dim);
+  font-size: 11.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-hint:empty { display: none; }
+#ritual-3d-root .r3d-layer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  margin: 0;
+  padding: 2px 9px;
+  border: 1px solid var(--r3d-line-gold);
+  border-radius: 999px;
+  background: var(--r3d-gold-soft);
+  color: var(--r3d-gold-2);
+  font-family: var(--r3d-font-mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-recommend-note,
+#ritual-3d-root .r3d-order-note {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 10px 7px 11px;
+  border: 1px solid var(--r3d-line);
+  border-left: 3px solid var(--r3d-gold);
+  border-radius: 9px;
+  background: var(--r3d-note-gold-bg);
+  color: var(--r3d-ink-2);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-recommend-note strong,
+#ritual-3d-root .r3d-order-note strong { color: var(--r3d-gold-2); font-weight: 600; }
+#ritual-3d-root .r3d-order-note { border-left-color: var(--r3d-teal); background: var(--r3d-note-teal-bg); }
+#ritual-3d-root .r3d-order-note strong { color: var(--r3d-teal); }
+#ritual-3d-root .r3d-recommend-note > :first-child,
+#ritual-3d-root .r3d-order-note > :first-child { margin-top: 0; }
+#ritual-3d-root .r3d-recommend-note > :last-child,
+#ritual-3d-root .r3d-order-note > :last-child { margin-bottom: 0; }
+
+/* ==========================================================================
+   6. 侧栏：槽位列表 / 徽章 / 证据 / 操作
+   ========================================================================== */
+#ritual-3d-root .r3d-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 460px;
+  margin: 0;
+  padding: 0 3px 0 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--r3d-scroll-thumb) transparent;
+}
+#ritual-3d-root .r3d-slot-list > li { min-width: 0; margin: 0; padding: 0; list-style: none; }
+
+#ritual-3d-root .r3d-slot-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--r3d-line);
+  border-radius: 10px;
+  background: var(--r3d-field-bg);
+  color: var(--r3d-ink-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+#ritual-3d-root .r3d-slot-item:hover {
+  border-color: rgba(232, 196, 127, .46);
+  background: var(--r3d-hover);
+  color: var(--r3d-ink);
+}
+#ritual-3d-root .r3d-slot-item:focus-visible { outline-offset: -2px; }
+#ritual-3d-root .r3d-slot-item.is-active,
+#ritual-3d-root .r3d-slot-item[aria-pressed="true"],
+#ritual-3d-root .r3d-slot-item[aria-current="true"],
+#ritual-3d-root .r3d-slot-item[aria-selected="true"] {
+  border-color: var(--r3d-gold);
+  background: var(--r3d-btn-active-bg);
+  color: var(--r3d-gold-2);
+  box-shadow: inset 3px 0 0 var(--r3d-gold), 0 0 0 1px rgba(232, 196, 127, .1);
+}
+#ritual-3d-root .r3d-slot-item.is-active .r3d-slot-name,
+#ritual-3d-root .r3d-slot-item.is-active .r3d-slot-no { color: var(--r3d-gold-2); }
+#ritual-3d-root .r3d-slot-item.is-active .r3d-slot-no { border-color: var(--r3d-gold); background: rgba(232, 196, 127, .16); }
+#ritual-3d-root .r3d-slot-item:disabled,
+#ritual-3d-root .r3d-slot-item[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+#ritual-3d-root .r3d-slot-no {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--r3d-line-gold);
+  border-radius: 999px;
+  background: var(--r3d-gold-soft);
+  color: var(--r3d-gold-2);
+  font-family: var(--r3d-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+#ritual-3d-root .r3d-slot-name {
+  flex: 1 1 90px;
+  min-width: 0;
+  color: var(--r3d-ink);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-slot-meta {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--r3d-dim);
+  font-family: var(--r3d-font-mono);
+  font-size: 10.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* 徽章组（推荐等级 / 证据等级 / 层视图等） */
+#ritual-3d-root .r3d-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+#ritual-3d-root .r3d-badges > :not(button):not(.r3d-btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 8px;
+  border: 1px solid var(--r3d-line);
+  border-radius: 999px;
+  background: var(--r3d-elev-1);
+  color: var(--r3d-ink-2);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* 证据行（inline 文本流：grade 徽记、来源、链接、条文） */
+#ritual-3d-root .r3d-evidence-row {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px dashed var(--r3d-line-strong);
+  border-radius: 10px;
+  background: var(--r3d-elev-1);
+  color: var(--r3d-dim);
+  font-size: 11.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-evidence-row:empty { display: none; }
+#ritual-3d-root .r3d-evidence-row a {
+  color: var(--r3d-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#ritual-3d-root .r3d-evidence-row a:hover { color: var(--r3d-gold-2); }
+#ritual-3d-root .r3d-evidence-row strong { color: var(--r3d-ink); font-weight: 600; }
+#ritual-3d-root .r3d-evidence-row code,
+#ritual-3d-root .r3d-code {
+  padding: 1px 5px;
+  border: 1px solid var(--r3d-line);
+  border-radius: 5px;
+  background: var(--r3d-code-bg);
+  color: var(--r3d-gold-2);
+  font-family: var(--r3d-font-mono);
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-evidence-row > * + * { margin-left: 4px; }
+#ritual-3d-root .r3d-evidence-row > p { margin: 0; }
+#ritual-3d-root .r3d-evidence-row > p + p { margin-top: 3px; }
+
+/* 操作区（复制 / 导出 / 打印 / 加入规划台） */
+#ritual-3d-root .r3d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+#ritual-3d-root .r3d-actions > * { max-width: 100%; }
+
+/* 加载态 / 错误态占位 */
+#ritual-3d-root .r3d-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 280px;
+  min-width: 0;
+  padding: 28px 18px;
+  border: 1px dashed var(--r3d-line-strong);
+  border-radius: var(--r3d-radius);
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(58, 94, 148, .2), transparent 70%),
+    var(--r3d-elev-1);
+  color: var(--r3d-dim);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-loader .spinner { margin-bottom: 2px; }
+#ritual-3d-root .r3d-loader strong { color: var(--r3d-ink); }
+
+/* ==========================================================================
+   7. 降级视图（可滚动内联 SVG + 表格）
+   ========================================================================== */
+#ritual-3d-root .r3d-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#ritual-3d-root .r3d-fallback-svg,
+#ritual-3d-root .r3d-fallback-table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--r3d-line);
+  border-radius: 12px;
+  background: var(--r3d-field-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--r3d-scroll-thumb) transparent;
+}
+#ritual-3d-root .r3d-fallback-svg {
+  padding: 10px;
+  background: var(--r3d-stage-bg);
+}
+#ritual-3d-root .r3d-fallback-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+/* 若 class 直接写在 <svg> 上：让它像一张可横向滚动的图 */
+#ritual-3d-root svg.r3d-fallback-svg {
+  display: block;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+#ritual-3d-root .r3d-fallback-table { padding: 0; }
+#ritual-3d-root .r3d-fallback-table table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.6;
+}
+#ritual-3d-root .r3d-fallback-table th,
+#ritual-3d-root .r3d-fallback-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--r3d-line);
+  color: var(--r3d-ink-2);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#ritual-3d-root .r3d-fallback-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--r3d-th-bg);
+  color: var(--r3d-gold-2);
+  font-family: var(--r3d-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+#ritual-3d-root .r3d-fallback-table tbody tr:nth-child(even) td { background: var(--r3d-table-stripe); }
+#ritual-3d-root .r3d-fallback-table tr:last-child td { border-bottom: 0; }
+#ritual-3d-root .r3d-fallback-table code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--r3d-code-bg);
+  color: var(--r3d-gold-2);
+  font-family: var(--r3d-font-mono);
+  font-size: 10.5px;
+}
+/* 若 class 直接写在 <table> 上：退化为可横向滚动的单表 */
+#ritual-3d-root table.r3d-fallback-table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.6;
+}
+#ritual-3d-root table.r3d-fallback-table th { position: static; }
+#ritual-3d-root .r3d-fallback-note {
+  margin: 0;
+  color: var(--r3d-dim);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   8. 打印：一页「仪式摆放说明书」
+   屏幕隐藏 .r3d-print-sheet；@media print 时只显示它，其余页面内容隐藏。
+   说明：#ritual-3d-root 嵌套在 .site-main 里（不是 body 直接子节点），
+   所以用 body:has(#ritual-3d-root) 精确限定，绝不影响站内其他页面打印。
+   ========================================================================== */
+#ritual-3d-root .r3d-print-sheet { display: none; }
+
+@media print {
+  /* 兼容：不支持 :has 的浏览器至少只打印 print-sheet（其余由下方规则隐藏） */
+  #ritual-3d-root .r3d-layout,
+  #ritual-3d-root .r3d-main,
+  #ritual-3d-root .r3d-sidebar,
+  #ritual-3d-root .r3d-stage,
+  #ritual-3d-root .r3d-toolbar,
+  #ritual-3d-root .r3d-actions,
+  #ritual-3d-root .r3d-loader,
+  #ritual-3d-root .r3d-steps,
+  #ritual-3d-root .r3d-timeline-wrap,
+  #ritual-3d-root .r3d-hint,
+  #ritual-3d-root .r3d-labels { display: none !important; }
+
+  .r3d-print-sheet,
+  .r3d-print-sheet[hidden],
+  #ritual-3d-root .r3d-print-sheet,
+  #ritual-3d-root .r3d-print-sheet[hidden] {
+    display: block !important;
+    visibility: visible !important;
+    color: #16120b !important;
+    background: #fff !important;
+  }
+
+  .r3d-print-sheet {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    text-align: left;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .r3d-print-sheet h1,
+  .r3d-print-sheet h2,
+  .r3d-print-sheet h3,
+  .r3d-print-sheet h4 {
+    margin: .55em 0 .3em;
+    color: #16120b !important;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, "KaiTi", "STKaiti", Georgia, "Microsoft YaHei", serif;
+    line-height: 1.35;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .r3d-print-sheet h1 { font-size: 20pt; border-bottom: 2px solid #8a6417; padding-bottom: 5px; }
+  .r3d-print-sheet h2 { font-size: 15pt; border-bottom: 1px solid #b08a4f; padding-bottom: 3px; }
+  .r3d-print-sheet h3 { font-size: 12.5pt; }
+  .r3d-print-sheet h4 { font-size: 11pt; }
+  .r3d-print-sheet p { margin: .35em 0; orphans: 2; widows: 2; }
+  .r3d-print-sheet ul,
+  .r3d-print-sheet ol { margin: .35em 0; padding-left: 1.5em; }
+  .r3d-print-sheet li { margin: .15em 0; break-inside: avoid; page-break-inside: avoid; }
+  .r3d-print-sheet a { color: #16120b !important; text-decoration: underline; }
+  .r3d-print-sheet strong { color: #16120b !important; }
+  .r3d-print-sheet code,
+  .r3d-print-sheet kbd {
+    padding: 0 3px;
+    border-radius: 3px;
+    background: #f3eee2 !important;
+    color: #16120b !important;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 9.5pt;
+  }
+  .r3d-print-sheet table {
+    width: 100%;
+    margin: .5em 0;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    line-height: 1.5;
+  }
+  .r3d-print-sheet th,
+  .r3d-print-sheet td {
+    padding: 3px 6px;
+    border: 1px solid #b9ad93 !important;
+    background: #fff !important;
+    color: #16120b !important;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .r3d-print-sheet th { background: #f1e8d5 !important; font-weight: 700; }
+  .r3d-print-sheet tr { break-inside: avoid; page-break-inside: avoid; }
+  .r3d-print-sheet img,
+  .r3d-print-sheet svg { max-width: 100%; height: auto; }
+  .r3d-print-sheet svg { break-inside: avoid; page-break-inside: avoid; }
+
+  /* 只在存在 #ritual-3d-root 的页面生效：隐藏站内其它内容，并清掉 root 祖先链的盒模型 */
+  body:has(#ritual-3d-root) { background: #fff !important; }
+  body:has(#ritual-3d-root) :not(:has(#ritual-3d-root)):not(#ritual-3d-root):not(#ritual-3d-root *):not(.r3d-print-sheet):not(.r3d-print-sheet *) {
+    display: none !important;
+  }
+  body:has(#ritual-3d-root) :has(#ritual-3d-root):not(#ritual-3d-root) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    position: static !important;
+    transform: none !important;
+    animation: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body:has(#ritual-3d-root) #ritual-3d-root {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #16120b !important;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    overflow: visible !important;
+  }
+}
+
+/* ==========================================================================
+   9. 响应式
+   ========================================================================== */
+@media (max-width: 900px) {
+  #ritual-3d-root .r3d-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #ritual-3d-root .r3d-sidebar {
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+    padding: 11px;
+  }
+  #ritual-3d-root .r3d-main { gap: 10px; }
+}
+
+@media (max-width: 640px) {
+  #ritual-3d-root { font-size: 13.5px; }
+  #ritual-3d-root .r3d-stage { border-radius: var(--r3d-radius); }
+  #ritual-3d-root .r3d-toolbar { padding: 9px 10px; gap: 6px; }
+  #ritual-3d-root .r3d-toolbar-row { gap: 6px; }
+  #ritual-3d-root .r3d-sidebar { padding: 10px; gap: 8px; }
+  #ritual-3d-root .r3d-actions > .r3d-btn { flex: 1 1 auto; }
+  #ritual-3d-root #r3d-step-label { font-size: 15px; }
+  #ritual-3d-root .r3d-label {
+    max-width: min(190px, 62%);
+    padding: 2px 6px 2px 2px;
+    gap: 3px;
+    font-size: 10.5px;
+  }
+  #ritual-3d-root .r3d-label-no { min-width: 17px; height: 17px; font-size: 9.5px; }
+  #ritual-3d-root .r3d-label-qty { font-size: 9.5px; }
+  #ritual-3d-root .r3d-slot-list { max-height: 420px; }
+  #ritual-3d-root .r3d-fallback-table table { min-width: 560px; }
+}
+
+@media (max-width: 420px) {
+  #ritual-3d-root .r3d-toolbar-row > .r3d-select { flex: 1 1 100%; width: 100%; }
+  #ritual-3d-root .r3d-toolbar-row > .r3d-range { flex-basis: 100%; }
+  #ritual-3d-root .r3d-toolbar-row > .r3d-btn { flex: 1 1 auto; }
+  #ritual-3d-root .r3d-check { flex: 1 1 auto; }
+  #ritual-3d-root .r3d-timeline-wrap > .r3d-range { flex-basis: 100%; }
+  #ritual-3d-root .r3d-slot-list { max-height: 380px; }
+  #ritual-3d-root .r3d-fallback-table table { min-width: 520px; }
+}
+
+/* 很宽的屏幕：侧栏不再继续拉宽，避免留白失衡 */
+@media (min-width: 1360px) {
+  #ritual-3d-root .r3d-layout { grid-template-columns: minmax(0, 1fr) 350px; }
+}
+
+/* ==========================================================================
+   10. 动效偏好 / 强制高对比
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  #ritual-3d-root *,
+  #ritual-3d-root *::before,
+  #ritual-3d-root *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  #ritual-3d-root .r3d-btn:active { transform: none; }
+  #ritual-3d-root .r3d-label { transition: none; }
+  /* 旋转中的 loading 环被停住后仍保留可见（不再无限转） */
+  #ritual-3d-root .r3d-loader .spinner { animation: none !important; border-top-color: var(--r3d-gold); }
+}
+
+@media (forced-colors: active) {
+  #ritual-3d-root .r3d-btn,
+  #ritual-3d-root .r3d-step,
+  #ritual-3d-root .r3d-slot-item,
+  #ritual-3d-root .r3d-select,
+  #ritual-3d-root .r3d-stage,
+  #ritual-3d-root .r3d-sidebar,
+  #ritual-3d-root .r3d-toolbar,
+  #ritual-3d-root .r3d-step-head,
+  #ritual-3d-root .r3d-timeline-wrap,
+  #ritual-3d-root .r3d-fallback-svg,
+  #ritual-3d-root .r3d-fallback-table { border: 1px solid ButtonText; }
+  #ritual-3d-root .r3d-label,
+  #ritual-3d-root .r3d-badges > * {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  #ritual-3d-root .r3d-btn.is-active,
+  #ritual-3d-root .r3d-step.is-active,
+  #ritual-3d-root .r3d-slot-item.is-active,
+  #ritual-3d-root .r3d-btn.is-primary {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  #ritual-3d-root .r3d-label.is-active { border-width: 2px; }
+}
+
+/* ============================================================================
+   Renderer 对接补充（G2 renderer，追加不改上文）
+   - #r3d-heading：由 mountRitual3D 生成的 3D 区块标题（之前样式表未覆盖）
+   - fallback / reduced-motion：隐藏侧栏与画布，仅留静态步骤 + 分层图 + 清单
+   ============================================================================ */
+#ritual-3d-root #r3d-heading {
+  margin: 2px 0 0;
+  font-family: var(--r3d-font-display, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif);
+  font-size: clamp(17px, 1.9vw, 22px);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--r3d-ink, #efe9dc);
+  text-wrap: balance;
+}
+#ritual-3d-root .r3d-step-no {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-right: 2px;
+  color: var(--r3d-gold, #e8c87a);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* fallback：单列；侧栏内容已做成完整可滚动表格（在 .r3d-fallback 内） */
+#ritual-3d-root .r3d-layout.is-fallback {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+#ritual-3d-root .r3d-layout.is-fallback > .r3d-sidebar { display: none; }
+#ritual-3d-root .r3d-layout.is-fallback .r3d-main { min-width: 0; }
+#ritual-3d-root .r3d-layout.is-fallback .r3d-steps { margin-bottom: 4px; }
+
+/* 窄屏：fallback 时步骤按钮 2 列以内不溢出 */
+@media (max-width: 640px) {
+  #ritual-3d-root .r3d-layout.is-fallback .r3d-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ritual-3d-root .r3d-layout.is-fallback .r3d-step { min-width: 0; }
+}
+
+/* ===== a11y 修复：3D 页面内禁用站点全局 `scroll-behavior: smooth` =====
+   全局平滑滚动会让 `window.scrollTo(0, 300)` 等同步读回旧位置（a11y mobile.page_scrollable），
+   也让键盘聚焦/锚点滚动出现延迟；仅作用于挂载了 3D 根节点的 3D 页面。 */
+html:has(#ritual-3d-root) { scroll-behavior: auto; }
+
+/* —— v13 仪式环境：场景上方横幅 / 环境组标签 / 侧栏清单 —— */
+#ritual-3d-root .r3d-env-banner {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 4;
+  transform: translateX(-50%);
+  max-width: min(92%, 760px);
+  padding: 6px 12px;
+  border: 1px solid rgba(140, 220, 150, .45);
+  border-radius: 10px;
+  background: rgba(10, 34, 18, .88);
+  color: #d8ffd8;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+}
+#ritual-3d-root .r3d-env-banner.is-unverified {
+  border-color: rgba(232, 196, 127, .55);
+  background: rgba(42, 32, 10, .9);
+  color: #ffe3a8;
+}
+#ritual-3d-root .r3d-env-label {
+  z-index: 2;
+  padding: 2px 8px;
+  border-color: rgba(140, 220, 150, .55);
+  background: rgba(10, 40, 20, .92);
+  color: #d8ffd8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#ritual-3d-root .r3d-env-panel {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(140, 220, 150, .35);
+  border-radius: 12px;
+  background: rgba(12, 38, 20, .35);
+}
+#ritual-3d-root .r3d-env-cond {
+  margin: 4px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  opacity: .92;
+}
+#ritual-3d-root .r3d-env-list {
+  margin: 6px 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  #ritual-3d-root .r3d-env-banner { font-size: 11.5px; padding: 5px 9px; top: 6px; }
+  #ritual-3d-root .r3d-env-label { font-size: 10px; padding: 1px 6px; }
+}
+html[data-theme="light"] #ritual-3d-root .r3d-label.r3d-env-label {
+  border-color: rgba(34, 120, 60, .65);
+  background: rgba(219, 242, 222, .95);
+  color: #14532d;
+}

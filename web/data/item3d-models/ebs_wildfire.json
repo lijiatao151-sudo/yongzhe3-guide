@@ -1,0 +1,1 @@
+{"items":[{"id":"ebs_wildfire:wildfire_gem","name":"野火宝石","icon":"icons/ebs_wildfire/wildfire_gem.png","ns":"ebs_wildfire","origin":"ritual","roles":["基座材料"],"t":"g","layers":["item3d-assets/icons/ebs_wildfire/wildfire_gem.png"],"fb":"该 mod 不在整合包内（mrpack 清单与 overrides 均无 jar，仅 goety 可选兼容仪式引用），无模型/贴图数据，图标挤出兜底"}]}

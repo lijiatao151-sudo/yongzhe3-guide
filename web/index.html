@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0e18">
+  <meta name="description" content="勇者之章Ⅲ v3.11.5 本地图鉴：物品、配方、掉落、任务路线与饰品推荐，纯静态离线可用。">
+  <title>勇者之章Ⅲ · 图鉴</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1322'/%3E%3Cpath d='M16 4l10 8-10 16L6 12z' fill='%23e7c37c'/%3E%3Cpath d='M16 4l10 8H6z' fill='%23ffe9b8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./g4.css">
+  <link rel="stylesheet" href="./theme-light.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/pwa/icon-192.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 背景装饰：纯 CSS 星点 / 渐变，不使用任何外部图片 -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+    <div class="bg-stars"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ===== SVG 图标库（内联，无外链） ===== -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-crest" viewBox="0 0 33 33">
+      <g shape-rendering="crispEdges">
+        <rect x="15" y="0" width="3" height="3" fill="#fdf1c7"/>
+        <rect x="12" y="3" width="9" height="3" fill="#f6e0a4"/>
+        <rect x="9" y="6" width="15" height="3" fill="#eccb84"/>
+        <rect x="6" y="9" width="21" height="3" fill="#e2bb6e"/>
+        <rect x="3" y="12" width="27" height="3" fill="#d7ab5c"/>
+        <rect x="0" y="15" width="33" height="3" fill="#c9994c"/>
+        <rect x="3" y="18" width="27" height="3" fill="#b4853f"/>
+        <rect x="6" y="21" width="21" height="3" fill="#9e7334"/>
+        <rect x="9" y="24" width="15" height="3" fill="#88612a"/>
+        <rect x="12" y="27" width="9" height="3" fill="#735122"/>
+        <rect x="15" y="30" width="3" height="3" fill="#5f421b"/>
+        <rect x="12" y="6" width="3" height="3" fill="#fff7dd"/>
+        <rect x="9" y="9" width="3" height="3" fill="#fdf0c8"/>
+        <rect x="6" y="12" width="3" height="3" fill="#f6e2a7"/>
+        <rect x="0" y="3" width="3" height="3" fill="#7ce0cf"/>
+        <rect x="30" y="27" width="3" height="3" fill="#7ce0cf"/>
+        <rect x="30" y="0" width="3" height="3" fill="#7ce0cf" opacity=".55"/>
+      </g>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.8 15.8 21 21"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 18l-6-6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.2A2.2 2.2 0 0 1 6.2 3H20v15.4H6.2A2.2 2.2 0 0 0 4 20.6V5.2z"/><path d="M4 18.4A2.2 2.2 0 0 1 6.2 16.2H20M8 7.4h7M8 10.6h5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.2v13.6L9 18l6 2 6-2.2V4.2L15 6 9 4z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12l4 5.6L12 21 2 9.1l4-5.6z"/><path d="M2 9.1h20M9 3.5l3 17.5 3-17.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.8a1.8 1.8 0 0 0-1.8-1.8H5.8A1.8 1.8 0 0 0 4 5.8v7.9a1.8 1.8 0 0 0 1.8 1.8h2.7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l5 5L19.5 6.5"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.2A8.2 8.2 0 0 0 5 8.4M4 4v4.6h4.6M4 12.8A8.2 8.2 0 0 0 19 15.6M20 20v-4.6h-4.6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9.5 9.5M18 14.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9L11 3z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 21 7.4v9.2L12 21.2 3 16.6V7.4L12 2.8z"/><path d="M3 7.4l9 4.6 9-4.6M12 12v9.2"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-3.2L6 21V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4.5h11l-2.2 4L16 12.5H5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h8.2l9.8 9.8-7.2 7.2L4 11.2V4z"/><circle cx="7.6" cy="8.1" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.2 7l.9 13h9.8l.9-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a8 8 0 0 0-8 8c0 2.5 1.2 4.6 3 6v3h10v-3c1.8-1.4 3-3.5 3-6a8 8 0 0 0-8-8z"/><circle cx="9" cy="11.6" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="11.6" r="1.4" fill="currentColor" stroke="none"/><path d="M10 20v-2M14 20v-2"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a9 9 0 0 1 18 0v10H3V9z"/><path d="M3 13h18M10.2 13v3h3.6v-3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1-3-3.5-4-5-3s0 3 5 3zM12 8c1-3 3.5-4 5-3s0 3-5 3z"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5 9 15M17.2 3l3.8 3.8M8 13l3 3M5.8 15.2l3 3M4 20l2.4-2.4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.6 20h18.8L12 3z"/><path d="M12 9.2v5M12 17.1h.01"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.8-6.5M3 4v5h5"/><path d="M12 8v4.6l3 1.8"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 1.5-2 .5-5 1-8.5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.2"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  </svg>
+
+  <!-- ===== 顶部品牌 + 标签页 ===== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="勇者之章Ⅲ 图鉴 · 返回物品图鉴">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 33 33"><use href="#i-crest"></use></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">勇者之章<em>Ⅲ</em><span class="brand-dot">·</span>图鉴</span>
+          <span class="brand-sub">本地离线图鉴 <i>v3.11.5</i></span>
+        </span>
+      </a>
+      <nav class="tabs" aria-label="主导航">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换明暗主题" aria-pressed="false" title="切换到浅色主题"><svg class="theme-ico tt-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.2v2.4M12 19.4v2.4M4.1 4.1l1.7 1.7M18.2 18.2l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.1 19.9l1.7-1.7M18.2 5.8l1.7-1.7"></path></svg><svg class="theme-ico tt-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 14.7A8.4 8.4 0 0 1 9.3 3.7a8.6 8.6 0 1 0 11 11Z"></path></svg></button>
+        <a class="tab" data-tab="workbench" href="#/workbench"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"></use></svg><span>工作台</span></a>
+        <a class="tab" data-tab="items" href="#/"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg><span>图鉴</span></a>
+        <a class="tab" data-tab="quests" href="#/quests"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg><span>任务</span></a>
+        <a class="tab" data-tab="planner" href="#/planner"><svg class="ico" aria-hidden="true"><use href="#i-scroll"></use></svg><span>规划台</span></a>
+        <a class="tab" data-tab="rituals" href="#/rituals"><svg class="ico" aria-hidden="true"><use href="#i-cube"></use></svg><span>仪式厅</span></a>
+        <a class="tab" data-tab="guide" href="#/guide"><svg class="ico" aria-hidden="true"><use href="#i-compass"></use></svg><span>攻略</span></a>
+        <a class="tab" data-tab="favorites" href="#/favorites"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg><span>收藏</span></a>
+        <a class="tab" data-tab="health" href="#/health"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg><span>数据健康</span></a>
+        <a class="tab" data-tab="accessories" href="#/accessories"><svg class="ico" aria-hidden="true"><use href="#i-gem"></use></svg><span>饰品推荐</span></a>
+        <a class="tab" data-tab="about" href="#/about"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg><span>关于</span></a>
+        <button type="button" class="tab g4-cmd-btn" id="g4-command-btn" aria-haspopup="dialog" aria-controls="g4-command-dialog" title="命令面板（Ctrl/Cmd+K）"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main" tabindex="-1">
+
+    <!-- ============================================================
+         物品图鉴
+         ============================================================ -->
+    <section class="view" id="view-items" data-view="items" aria-label="物品图鉴">
+      <div id="items-list-view">
+        <div class="items-toolbar" role="search">
+          <div class="search-box">
+            <svg class="ico search-ico" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="item-search" type="search" placeholder="搜索物品中文名、ID 或拼音，如「钻石」「iron_ingot」「zuanshi」「zs」…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索物品（中文名、ID、拼音全拼或首字母，空格分隔多关键词）" aria-controls="items-results">
+            <button type="button" class="search-clear" id="item-search-clear" aria-label="清空搜索" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
+            <kbd class="search-kbd" id="search-kbd-hint" title="按 / 聚焦搜索框">/</kbd>
+          </div>
+          <label class="ns-filter" for="ns-filter">
+            <span class="ns-filter-label"><svg class="ico" aria-hidden="true"><use href="#i-filter"></use></svg>命名空间</span>
+            <span class="select-wrap">
+              <select id="ns-filter" aria-label="按命名空间筛选">
+                <option value="">全部命名空间</option>
+              </select>
+              <svg class="ico select-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </span>
+          </label>
+        </div>
+
+        <!-- 加载 / 错误状态 -->
+        <div id="items-loading" class="state-block state-loading" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <p class="state-title">正在整理图鉴索引…</p>
+          <p class="state-text">首次加载要读完本地的物品清单，稍等片刻。</p>
+        </div>
+        <div id="items-error" class="state-block state-error" role="alert" hidden>
+          <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+          <p class="state-title" id="items-error-title">物品索引加载失败</p>
+          <p class="state-text" id="items-error-msg">未能读取 data/index.json。</p>
+          <div class="state-hint" id="items-error-hint"></div>
+          <div class="state-actions"><button type="button" class="btn btn-gold" id="items-error-retry"><svg class="ico" aria-hidden="true"><use href="#i-reload"></use></svg>重新加载</button></div>
+        </div>
+
+        <!-- 欢迎区 -->
+        <div id="items-welcome" hidden>
+          <section class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">冒险者手记 · 本地离线图鉴</p>
+              <h1>勇者之章<em>Ⅲ</em><span class="hero-h1-tail">图鉴</span></h1>
+              <p class="hero-lead">收录本地整合包 <strong>v3.11.5</strong> 的物品、合成配方、掉落来源与任务路线。按中文名、ID、拼音全拼或首字母搜索、查看获取方式，再对照存档进度规划下一步。</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-gold btn-lg" id="btn-random"><svg class="ico" aria-hidden="true"><use href="#i-dice"></use></svg>随机探索一件物品</button>
+                <a class="btn btn-ghost btn-lg" href="#/quests"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg>查看任务路线</a>
+              </div>
+              <p class="hero-tip"><kbd>/</kbd> 聚焦搜索 · <kbd>Enter</kbd> 打开第一条结果 · <kbd>Esc</kbd> 返回列表</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <span class="hero-ring hero-ring-a"></span>
+              <span class="hero-ring hero-ring-b"></span>
+              <span class="hero-ring hero-ring-c"></span>
+              <svg class="hero-crest" viewBox="0 0 33 33"><use href="#i-crest"></use></svg>
+              <span class="hero-spark hs-1">✦</span>
+              <span class="hero-spark hs-2">✧</span>
+              <span class="hero-spark hs-3">✦</span>
+              <span class="hero-spark hs-4">✧</span>
+              <span class="hero-version">v3.11.5</span>
+            </div>
+          </section>
+
+          <section class="stats-strip" aria-label="图鉴数据概览">
+            <div class="stat-card"><span class="stat-top"><svg class="ico" aria-hidden="true"><use href="#i-cube"></use></svg>物品</span><strong class="stat-value" data-stat="items">—</strong><span class="stat-sub">件已收录</span></div>
+            <div class="stat-card"><span class="stat-top"><svg class="ico" aria-hidden="true"><use href="#i-scroll"></use></svg>配方</span><strong class="stat-value" data-stat="recipes">—</strong><span class="stat-sub">合成与加工</span></div>
+            <div class="stat-card"><span class="stat-top"><svg class="ico" aria-hidden="true"><use href="#i-chest"></use></svg>掉落表</span><strong class="stat-value" data-stat="lootTables">—</strong><span class="stat-sub">战利品来源</span></div>
+            <div class="stat-card"><span class="stat-top"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg>任务</span><strong class="stat-value" data-stat="quests">—</strong><span class="stat-sub">任务书条目</span></div>
+            <div class="stat-card"><span class="stat-top"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg>章节</span><strong class="stat-value" data-stat="chapters">—</strong><span class="stat-sub">任务章节</span></div>
+            <div class="stat-card"><span class="stat-top"><svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg>标签</span><strong class="stat-value" data-stat="tags">—</strong><span class="stat-sub">物品标签</span></div>
+          </section>
+          <div class="inline-note" id="stats-note" hidden></div>
+
+          <div class="welcome-grid">
+            <section class="panel save-panel" aria-labelledby="welcome-save-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">冒险进度</p>
+                  <h2 class="section-title" id="welcome-save-title"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg>存档进度</h2>
+                </div>
+                <a class="link-more" href="#/quests">任务路线<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+              <div class="save-body">
+                <div class="save-line">
+                  <span class="save-save-label">存档</span>
+                  <strong class="save-name" id="welcome-save-name">—</strong>
+                  <span class="save-updated" id="welcome-save-updated"></span>
+                </div>
+                <div class="save-numbers">
+                  <span class="save-count" id="welcome-save-count">— / —</span>
+                  <span class="save-pct" id="welcome-save-pct">—</span>
+                </div>
+                <div class="progress progress-lg" id="welcome-save-progress" role="progressbar" aria-label="存档任务完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="welcome-save-bar"></i></div>
+                <div class="save-state" id="welcome-save-state">正在读取存档进度…</div>
+              </div>
+            </section>
+
+            <section class="panel recent-panel" aria-labelledby="welcome-recent-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">最近看过</p>
+                  <h2 class="section-title" id="welcome-recent-title"><svg class="ico" aria-hidden="true"><use href="#i-history"></use></svg>最近查看</h2>
+                </div>
+                <button type="button" class="btn-text btn-text-muted" id="recent-clear" hidden><svg class="ico" aria-hidden="true"><use href="#i-trash"></use></svg>清空记录</button>
+              </div>
+              <div id="recent-list" class="mini-grid"></div>
+              <p class="panel-foot" id="recent-note">查看过的物品会记在这里（只保存在本机浏览器）。</p>
+            </section>
+          </div>
+
+          <section class="panel hot-panel" aria-labelledby="welcome-hot-title">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">大家常查</p>
+                <h2 class="section-title" id="welcome-hot-title"><svg class="ico" aria-hidden="true"><use href="#i-fire"></use></svg>热门物品</h2>
+              </div>
+              <span class="panel-head-note" id="hot-note"></span>
+            </div>
+            <div id="hot-list" class="mini-grid"></div>
+            <p class="panel-foot">搜索小技巧：支持拼音全拼（<code>zuanshi</code>）与首字母（<code>zs</code>）；多个关键词用空格分隔表示「同时满足」，例如「铁 锭」；按 <kbd>/</kbd> 聚焦搜索框，<kbd>Enter</kbd> 打开第一条结果。</p>
+          </section>
+        </div>
+
+        <!-- 搜索结果 -->
+        <div id="items-results" hidden>
+          <div class="results-head">
+            <p class="results-summary" id="results-summary" role="status" aria-live="polite"></p>
+            <button type="button" class="btn-text" id="results-clear"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>清除筛选</button>
+          </div>
+          <ul class="items-grid" id="items-grid" aria-label="物品搜索结果"></ul>
+          <div id="items-empty" class="state-block" hidden>
+            <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></span>
+            <p class="state-title">没有找到匹配的物品</p>
+            <p class="state-text">试试更短的关键词、中文名、ID、拼音全拼或首字母，切换命名空间，或检查关键词之间的空格（多关键词需要同时满足）。</p>
+            <div class="state-actions">
+              <button type="button" class="btn btn-gold" id="btn-empty-clear">清空搜索条件</button>
+              <button type="button" class="btn" id="btn-empty-random"><svg class="ico" aria-hidden="true"><use href="#i-dice"></use></svg>随机一件物品</button>
+            </div>
+          </div>
+          <div class="load-more" id="items-more" hidden>
+            <button type="button" class="btn btn-gold" id="items-more-btn">加载更多</button>
+            <p class="load-more-hint" id="items-more-hint"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 物品详情（hash 路由 #/item/<id>） -->
+      <article id="item-detail" class="item-detail" aria-label="物品详情" hidden></article>
+    </section>
+
+    <!-- ============================================================
+         任务路线
+         ============================================================ -->
+    <section class="view" id="view-quests" data-view="quests" aria-label="任务路线" hidden>
+      <div id="quests-loading" class="state-block state-loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <p class="state-title">正在读取任务与存档进度…</p>
+        <p class="state-text">任务数据约 2300 条，首次加载需要一点时间。</p>
+      </div>
+      <div id="quests-error" class="state-block state-error" role="alert" hidden>
+        <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+        <p class="state-title">任务数据加载失败</p>
+        <p class="state-text" id="quests-error-msg"></p>
+        <div class="state-hint" id="quests-error-hint"></div>
+        <div class="state-actions"><button type="button" class="btn btn-gold" id="quests-error-retry"><svg class="ico" aria-hidden="true"><use href="#i-reload"></use></svg>重新加载</button></div>
+      </div>
+
+      <div id="quests-app" hidden>
+        <header class="page-head quests-head">
+          <div class="page-head-copy">
+            <p class="eyebrow">勇者之路</p>
+            <h1 class="page-title">任务路线</h1>
+            <p class="page-lead">按分组与章节浏览任务书，对照存档完成情况，找出下一步可以推进的任务。</p>
+          </div>
+          <div class="panel quest-progress-panel" aria-label="全局任务进度">
+            <div class="qp-top">
+              <span class="qp-save"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg>存档 <strong id="qp-save">—</strong></span>
+              <span class="qp-updated" id="qp-updated"></span>
+            </div>
+            <div class="qp-main">
+              <span class="qp-count" id="qp-count">0 / 0</span>
+              <span class="qp-pct" id="qp-pct">0%</span>
+            </div>
+            <div class="progress progress-lg" id="qp-progress" role="progressbar" aria-label="全局任务完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="qp-bar"></i></div>
+            <div class="qp-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="btn-refresh-progress"><svg class="ico" aria-hidden="true"><use href="#i-reload"></use></svg><span>刷新存档进度</span></button>
+              <span class="refresh-msg" id="quest-refresh-msg" role="status" aria-live="polite"></span>
+            </div>
+            <div class="refresh-tech" id="quest-refresh-tech" hidden></div>
+            <div class="qp-warning" id="progress-warning" hidden></div>
+          </div>
+        </header>
+
+        <div class="quests-layout">
+          <aside class="panel quest-sidebar" aria-label="章节导航">
+            <div class="sidebar-head">
+              <h2><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg>章节树</h2>
+              <span class="sidebar-total" id="sidebar-total"></span>
+            </div>
+            <nav id="chapter-tree" aria-label="分组与章节"></nav>
+          </aside>
+
+          <div class="quest-main" id="quest-main">
+            <section class="panel next-panel" aria-labelledby="next-title">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">接下来</p>
+                  <h2 class="section-title" id="next-title"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"></use></svg>下一步推荐</h2>
+                </div>
+                <span class="panel-head-note" id="next-sub">前置任务已全部完成、尚未完成的任务</span>
+              </div>
+              <div id="next-list" class="next-list"></div>
+            </section>
+
+            <section class="chapter-panel" aria-label="章节任务">
+              <div class="panel chapter-head" id="chapter-head"></div>
+              <div class="quest-toolbar">
+                <div class="search-box search-box-sm">
+                  <svg class="ico search-ico" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <input id="quest-search" type="search" placeholder="搜索本章任务标题、描述或目标…" autocomplete="off" spellcheck="false" aria-label="搜索当前章节的任务">
+                  <button type="button" class="search-clear" id="quest-search-clear" aria-label="清空任务搜索" hidden><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
+                </div>
+                <label class="check-toggle" for="quest-incomplete">
+                  <input type="checkbox" id="quest-incomplete">
+                  <span class="check-box" aria-hidden="true"><svg class="ico"><use href="#i-check"></use></svg></span>
+                  <span>只看未完成</span>
+                </label>
+                <span class="quest-filter-count" id="quest-filter-count" role="status" aria-live="polite"></span>
+              </div>
+              <div id="quest-list" class="quest-list"></div>
+              <div id="quest-empty" class="state-block state-empty-sm" hidden>
+                <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></span>
+                <p class="state-title" id="quest-empty-title">没有符合条件的任务</p>
+                <p class="state-text" id="quest-empty-msg">试试缩短关键词，或取消「只看未完成」。</p>
+                <div class="state-actions"><button type="button" class="btn" id="quest-empty-clear">清除筛选条件</button></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         饰品推荐
+         ============================================================ -->
+    <section class="view" id="view-accessories" data-view="accessories" aria-label="饰品推荐" hidden>
+      <div id="acc-loading" class="state-block state-loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <p class="state-title">正在读取饰品推荐…</p>
+      </div>
+      <div id="acc-error" class="state-block state-error" role="alert" hidden>
+        <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+        <p class="state-title">饰品推荐数据加载失败</p>
+        <div class="state-text" id="acc-error-msg"></div>
+        <div class="state-actions"><button type="button" class="btn btn-gold" id="acc-retry"><svg class="ico" aria-hidden="true"><use href="#i-reload"></use></svg>重新加载</button></div>
+      </div>
+      <div id="acc-empty" class="state-block" hidden>
+        <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-gem"></use></svg></span>
+        <p class="state-title">暂无饰品推荐数据</p>
+        <p class="state-text">饰品与流派推荐来自社区资料整理，当前数据文件尚未生成或暂未收录。可以先浏览物品图鉴与任务路线。</p>
+        <div class="state-actions">
+          <a class="btn btn-gold" href="#/">去物品图鉴</a>
+          <a class="btn" href="#/guide">看看路线指南</a>
+        </div>
+      </div>
+      <div id="acc-app" hidden>
+        <header class="page-head">
+          <div class="page-head-copy">
+            <p class="eyebrow">配装参考</p>
+            <h1 class="page-title" id="acc-title">饰品推荐</h1>
+            <p class="page-lead" id="acc-lead">按职业 / 流派查看不同阶段的饰品搭配建议。</p>
+          </div>
+        </header>
+        <div class="notice-panel panel" id="acc-notice">
+          <span class="notice-icon" aria-hidden="true"><svg class="ico"><use href="#i-info"></use></svg></span>
+          <div class="notice-body">
+            <p><strong>社区资料整理，仅供参考。</strong> 推荐内容整理自玩家社区攻略与讨论，版本以 <strong>v3.11.5</strong> 为准；部分来源版本可能略有差异，实际效果与获取方式请以游戏内为准。</p>
+            <p id="acc-note" hidden></p>
+          </div>
+        </div>
+        <div class="acc-meta" id="acc-meta"></div>
+        <div class="cat-tabs" id="acc-cats" role="tablist" aria-label="推荐路线分类"></div>
+        <div id="acc-route" class="acc-route" role="tabpanel"></div>
+        <div id="acc-general" class="acc-general"></div>
+        <section class="panel sources-panel" id="acc-sources-wrap" aria-labelledby="acc-sources-title" hidden>
+          <h2 class="section-title" id="acc-sources-title"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>参考来源</h2>
+          <ol class="sources-list" id="acc-sources"></ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         路线指南
+         ============================================================ -->
+    <section class="view" id="view-guide" data-view="guide" aria-label="路线指南" hidden>
+      <div id="guide-loading" class="state-block state-loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <p class="state-title">正在读取路线指南…</p>
+      </div>
+      <div id="guide-error" class="state-block state-error" role="alert" hidden>
+        <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+        <p class="state-title">路线指南加载失败</p>
+        <div class="state-text" id="guide-error-msg"></div>
+        <div class="state-actions"><button type="button" class="btn btn-gold" id="guide-retry"><svg class="ico" aria-hidden="true"><use href="#i-reload"></use></svg>重新加载</button></div>
+      </div>
+      <div id="guide-empty" class="state-block" hidden>
+        <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-compass"></use></svg></span>
+        <p class="state-title">暂无路线指南数据</p>
+        <p class="state-text">阶段路线指南尚未生成或暂未收录。可以先去任务路线查看各章节的具体任务。</p>
+        <div class="state-actions">
+          <a class="btn btn-gold" href="#/quests">去任务路线</a>
+          <a class="btn" href="#/">去物品图鉴</a>
+        </div>
+      </div>
+      <div id="guide-app" hidden>
+        <header class="page-head">
+          <div class="page-head-copy">
+            <p class="eyebrow">通关流程</p>
+            <h1 class="page-title" id="guide-title">路线指南</h1>
+            <p class="page-lead" id="guide-lead"></p>
+          </div>
+          <div class="guide-meta" id="guide-meta"></div>
+        </header>
+        <nav class="g4-guide-hub" aria-label="攻略子导航">
+          <a class="is-current" href="#/guide">路线指南</a>
+          <a href="#/accessories">饰品推荐</a>
+        </nav>
+        <div class="notice-panel panel" id="guide-notice" hidden>
+          <span class="notice-icon" aria-hidden="true"><svg class="ico"><use href="#i-info"></use></svg></span>
+          <div class="notice-body"><p id="guide-note"></p></div>
+        </div>
+        <ol class="guide-timeline" id="guide-timeline"></ol>
+        <section class="panel sources-panel" id="guide-sources-wrap" aria-labelledby="guide-sources-title" hidden>
+          <h2 class="section-title" id="guide-sources-title"><svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>参考来源</h2>
+          <ol class="sources-list" id="guide-sources"></ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         仪式厅（3D 仪式台：结构与材料真模型、分步演示）
+         ============================================================ -->
+    <section class="view" id="view-rituals" data-view="rituals" aria-label="仪式厅" hidden>
+      <div id="ritual-loading" class="state-block state-loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <p class="state-title">正在读取仪式考据数据…</p>
+      </div>
+      <div id="ritual-error" class="state-block state-error" role="alert" hidden>
+        <span class="state-icon"><svg class="ico" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+        <p class="state-title">仪式数据加载失败</p>
+        <div class="state-text" id="ritual-error-msg"></div>
+        <div class="state-hint" id="ritual-error-hint"></div>
+        <div class="state-actions">
+          <button type="button" class="btn btn-gold" id="ritual-retry"><svg class="ico" aria-hidden="true"><use href="#i-reload"></use></svg>重新加载</button>
+          <a class="btn" href="#/rituals">回到仪式厅</a>
+        </div>
+      </div>
+      <div id="ritual-app" hidden>
+        <div id="ritual-content"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         关于
+         ============================================================ -->
+    <section class="view" id="view-about" data-view="about" aria-label="关于" hidden>
+      <header class="page-head about-head">
+        <div class="page-head-copy">
+          <p class="eyebrow">关于本图鉴</p>
+          <h1 class="page-title">关于这份图鉴</h1>
+          <p class="page-lead">一份为「勇者之章Ⅲ v3.11.5」本地整合包制作的可离线查询资料库——把散落在 jar、任务配置和存档里的信息，整理成能一页查清的样子。</p>
+        </div>
+      </header>
+
+      <div class="about-grid">
+        <section class="panel about-panel" aria-labelledby="about-source-title">
+          <h2 class="section-title" id="about-source-title"><svg class="ico" aria-hidden="true"><use href="#i-scroll"></use></svg>数据来源</h2>
+          <ul class="source-items">
+            <li>
+              <span class="source-ico"><svg class="ico" aria-hidden="true"><use href="#i-cube"></use></svg></span>
+              <div><strong>整合包 jar · 配方 / 掉落表 / 语言文件</strong><p>物品名称、图标、配方（含 CraftTweaker 脚本还原）、方块与实体掉落、箱子战利品表、物品标签。</p></div>
+            </li>
+            <li>
+              <span class="source-ico"><svg class="ico" aria-hidden="true"><use href="#i-flag"></use></svg></span>
+              <div><strong>FTB Quests 配置</strong><p>任务分组、章节、任务标题 / 副标题 / 描述、目标、前置关系与奖励；保留原始颜色代码，按 Minecraft 格式渲染。</p></div>
+            </li>
+            <li>
+              <span class="source-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+              <div><strong>本地存档进度</strong><p>从保存文件解析已完成任务，用于章节进度条、任务勾选与「下一步推荐」。仅在刷新时读取本地文件，不会上传。</p></div>
+            </li>
+            <li>
+              <span class="source-ico"><svg class="ico" aria-hidden="true"><use href="#i-gem"></use></svg></span>
+              <div><strong>社区资料整理</strong><p>「饰品推荐」与「路线指南」来自玩家社区攻略、帖文与讨论的人工整理，已在各页标注来源链接，仅供参考。</p></div>
+            </li>
+          </ul>
+          <p class="about-pipeline">处理流程：整合包 / 任务配置 / 存档 → <code>build_data.py</code> → <code>web/data/*.json</code> → 本页面（纯静态前端，无后端渲染、无数据库）。</p>
+        </section>
+
+        <section class="panel about-panel" aria-labelledby="about-stats-title">
+          <h2 class="section-title" id="about-stats-title"><svg class="ico" aria-hidden="true"><use href="#i-fire"></use></svg>数据统计</h2>
+          <div class="about-pack">
+            <div><span class="about-label">整合包</span><strong id="about-pack">—</strong></div>
+            <div><span class="about-label">构建时间</span><strong id="about-built">—</strong></div>
+          </div>
+          <div id="about-stats" class="about-stats"></div>
+          <div class="inline-note" id="about-stats-note" hidden></div>
+          <div class="about-retry-wrap"><button type="button" class="btn btn-sm" id="about-retry" hidden><svg class="ico" aria-hidden="true"><use href="#i-reload"></use></svg>重新读取统计</button></div>
+        </section>
+      </div>
+
+      <div class="about-grid about-grid-2">
+        <section class="panel about-panel" aria-labelledby="about-usage-title">
+          <h2 class="section-title" id="about-usage-title"><svg class="ico" aria-hidden="true"><use href="#i-compass"></use></svg>使用说明 &amp; 离线可用</h2>
+          <ul class="bullet-list">
+            <li><strong>完全离线：</strong>页面不引用任何外部字体、图片、脚本或 CDN，所有样式、图标与数据都在本机。断网也能正常使用。</li>
+            <li><strong>需要本地静态服务：</strong>浏览器在 <code>file://</code> 下会拦截 <code>fetch</code>，请运行 <code>node server.mjs</code>（或任意静态服务器）后访问 <code>http://127.0.0.1:8765</code>，不要直接双击 <code>index.html</code>。</li>
+            <li><strong>可分享的地址：</strong>物品详情、章节与具体任务都有 hash 路由，复制地址栏链接即可直达，例如 <code>#/item/minecraft:stone</code>、<code>#/quests/&lt;章节ID&gt;/&lt;任务ID&gt;</code>。刷新页面后仍会还原。</li>
+            <li><strong>拼音搜索：</strong>物品搜索支持中文名、ID、拼音全拼与首字母，例如 <code>zuanshi</code>、<code>zuan shi</code>、<code>zs</code> 都能找到「钻石」，多音字会同时匹配常见读音。</li>
+            <li><strong>键盘操作：</strong><code>/</code> 聚焦搜索框；搜索框内 <code>Enter</code> 打开第一条结果；<code>Esc</code> 从物品详情返回列表；任务卡可用 <code>Tab</code> / <code>Enter</code> 展开。</li>
+            <li><strong>刷新存档进度：</strong>在「任务路线」右上角点击「刷新存档进度」，会请求本机服务的 <code>POST /api/refresh-progress</code> 重新解析存档并重绘；服务不可用时只提示失败，不影响浏览。</li>
+            <li><strong>最近查看：</strong>只保存在当前浏览器的 <code>localStorage</code> 中，不会离开本机；可在欢迎区一键清空。</li>
+          </ul>
+        </section>
+
+        <section class="panel about-panel about-disclaimer" aria-labelledby="about-disclaimer-title">
+          <h2 class="section-title" id="about-disclaimer-title"><svg class="ico" aria-hidden="true"><use href="#i-alert"></use></svg>免责声明</h2>
+          <ul class="bullet-list">
+            <li><strong>以游戏内 JEI 为准。</strong> 本图鉴是离线静态整理结果，配方可能因整合包更新、魔改脚本或数据读取顺序而与游戏内实际表现存在差异。</li>
+            <li><strong>CraftTweaker 改动可能未完全还原。</strong> 脚本动态生成、带 NBT / 条件判断或复杂事件的配方，可能只还原出原料与产出，或无法完整呈现；无法归类的配方会标为「其他配方」，其原始类型与数据 ID 收在「查看数据 ID」折叠区中，不直接展示。</li>
+            <li><strong>掉落与任务文本可能滞后。</strong> 掉落表经简化聚合，任务描述保留原文（含颜色码、分页符与占位文本）；存档进度取决于最近一次刷新。</li>
+            <li><strong>社区内容仅供参考。</strong> 饰品推荐、路线指南来自玩家社区整理，不同流派、玩法与版本下可能不适用，不构成通关保证。</li>
+            <li><strong>版权归属：</strong> 物品图标、名称与任务文本版权归原作者、整合包作者与 Mojang / Microsoft 所有；本工具仅用于本地个人查询，不对外分发游戏资源。</li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="about-footer">
+        <span class="about-crest" aria-hidden="true"><svg viewBox="0 0 33 33"><use href="#i-crest"></use></svg></span>
+        <p>勇者之章Ⅲ v3.11.5 · 本地图鉴 · 纯原生 HTML / CSS / JavaScript，无框架、无构建、无外部依赖。</p>
+        <p class="about-footer-sub">数据构建脚本：<code>build_data.py</code> · 本地服务：<code>server.mjs</code> · 数据契约：<code>SCHEMA.md</code></p>
+      </footer>
+    </section>
+
+    <!-- G4 全终端：工作台 / 规划台 / 收藏 / 数据健康 / 搜索 -->
+    <section class="view" id="view-g4" data-view="g4" aria-label="冒险终端" hidden>
+      <div id="g4-app" class="g4-app" data-g4-app>
+        <p class="g4-boot" id="g4-boot" role="status">正在载入冒险终端…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>勇者之章Ⅲ v3.11.5 本地图鉴 · 数据来自本地整合包与社区整理 · 仅供参考，请以游戏内 JEI 为准</p>
+  </footer>
+
+  <!-- 标签成员浮层：点击配方里「任意 · 物品」按钮时，列出该标签下所有可选物品 -->
+  <div id="tag-popover" class="tag-popover" role="dialog" aria-modal="false" aria-labelledby="tag-pop-title" hidden>
+    <div class="tag-pop-head">
+      <div class="tag-pop-heading">
+        <span class="tag-pop-eyebrow">任意以下物品均可</span>
+        <code class="tag-pop-title" id="tag-pop-title"></code>
+      </div>
+      <button type="button" class="tag-pop-close" id="tag-pop-close" aria-label="关闭标签成员列表" title="关闭（Esc）">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <p class="tag-pop-sub" id="tag-pop-sub"></p>
+    <ul class="tag-pop-list" id="tag-pop-list"></ul>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+  <noscript>
+    <div class="noscript-note">这个图鉴需要启用 JavaScript 才能加载本地数据。请启用后刷新页面。</div>
+  </noscript>
+
+  <script src="./js/planner-core.js" defer></script>
+  <script src="./js/g4-terminal.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./js/pwa.js" defer></script>
+</body>
+</html>

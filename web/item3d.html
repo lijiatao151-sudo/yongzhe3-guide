@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="勇者之章3物品3D：黑暗仪式全物品与仪式材料产物，按 MC 原版模型还原，可旋转查看。">
+  <title>物品 3D · 黑暗仪式与仪式材料产物 · 勇者之章 3</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1322'/%3E%3Cpath d='M16 4l10 8-10 16L6 12z' fill='%23e7c37c'/%3E%3Cpath d='M16 4l10 8H6z' fill='%23ffe9b8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./item3d.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="返回勇者之章3图鉴">
+        <span class="brand-mark" aria-hidden="true">3</span>
+        <span class="brand-text"><b>勇者之章 <em>3</em></b><small>物品 3D · 黑暗仪式</small></span>
+      </a>
+      <p class="top-note"><span class="top-note-dot"></span><span id="top-note">Goety 全物品 · 按 MC 原版模型还原</span></p>
+      <div class="top-actions">
+        <span class="top-tag">generated / elements / 实体模型</span>
+        <a class="back-link" href="./index.html">返回图鉴 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <nav class="rail" aria-label="Goety 物品选择">
+        <div class="rail-head">
+          <span>黑暗仪式 / 仪式材料产物</span>
+          <span class="rail-count" id="rail-count">—</span>
+        </div>
+        <div class="search-box">
+          <input id="item-search" type="search" placeholder="搜中文名或 id，如 箱子 / chest" aria-label="搜索物品">
+        </div>
+        <div class="filter-chips" id="origin-chips" role="group" aria-label="来源筛选">
+          <button type="button" data-origin="all" aria-pressed="true">全部来源</button>
+          <button type="button" data-origin="goety" aria-pressed="false">黑暗仪式本身</button>
+          <button type="button" data-origin="ritual" aria-pressed="false">仪式材料产物</button>
+        </div>
+        <div class="ns-box">
+          <select id="ns-select" aria-label="命名空间筛选"><option value="all">全部命名空间</option></select>
+        </div>
+        <div class="filter-chips" id="filter-chips" role="group" aria-label="模型类型筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="g" aria-pressed="false">平面</button>
+          <button type="button" data-filter="e" aria-pressed="false">方块模型</button>
+          <button type="button" data-filter="ent" aria-pressed="false">实体</button>
+          <button type="button" data-filter="fb" aria-pressed="false">兜底</button>
+          <button type="button" data-filter="specimen" aria-pressed="false">样板4件</button>
+        </div>
+        <div class="item-list" id="item-list" role="listbox" aria-label="物品列表"></div>
+        <div class="rail-note">
+          <span class="rail-note-line"></span>
+          <p>平面物品按 <b>item/generated</b> 原贴图挤出；方块类按 <b>elements</b> 模型；箱子、头颅等按 <b>实体模型</b>。兜底件会如实标注。</p>
+        </div>
+      </nav>
+
+      <section class="stage" aria-label="3D 模型展台">
+        <canvas id="stage-canvas" tabindex="0" aria-label="可旋转的物品 3D 模型"></canvas>
+        <div class="stage-wash" aria-hidden="true"></div>
+        <div class="stage-top">
+          <span class="live-pill"><span class="live-dot"></span>实时 WebGL</span>
+          <span class="stage-file" id="stage-file">item3d / —</span>
+        </div>
+        <div class="stage-controls" aria-label="视图控制">
+          <button type="button" class="stage-btn" id="toggle-spin" aria-pressed="true">暂停旋转</button>
+          <button type="button" class="stage-btn" id="reset-view">重置视角</button>
+        </div>
+        <div class="stage-name" aria-live="polite">
+          <p class="stage-kicker"><span id="item-index">—</span> / <span id="item-kind">黑暗仪式</span></p>
+          <h1 id="item-name">加载中…</h1>
+          <p class="stage-id" id="item-id">goety:—</p>
+        </div>
+        <p class="stage-hint" id="stage-hint">拖动旋转 · 松开后慢慢自转</p>
+        <div class="stage-loading" id="stage-loading"><span class="spinner"></span><span>正在加载模型数据…</span></div>
+        <div class="stage-fallback" id="stage-fallback" hidden>
+          <b>这台设备暂时无法启动 WebGL</b>
+          <span>右侧仍有模型来源说明；也可以换一台支持 WebGL 2 的浏览器查看。</span>
+        </div>
+      </section>
+
+      <aside class="notes" aria-label="模型说明">
+        <div class="notes-eyebrow"><span>模型来源 / SOURCE</span><span class="accent-chip" id="accent-chip">GOETY</span></div>
+        <div class="source-card">
+          <div class="source-icon-wrap"><img id="source-icon" alt="物品图标" width="64" height="64"></div>
+          <div class="source-copy">
+            <b id="source-title">图鉴图标</b>
+            <p id="source-desc">与 3D 模型对照，轮廓与配色应一致。</p>
+          </div>
+        </div>
+        <p class="desc" id="item-desc"></p>
+        <div class="section-head"><h2>模型信息</h2><span id="part-count">—</span></div>
+        <ol class="parts" id="parts-list"></ol>
+        <p class="footnote" id="item-footnote"></p>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span class="foot-quote">按原版模型还原，不写实精修。</span>
+      <span class="foot-meta" id="render-meta">ritual · item3d v7</span>
+    </footer>
+  </div>
+
+  <noscript><div class="noscript">此页面需要 JavaScript 与 WebGL 2 才能显示 3D。</div></noscript>
+  <script type="module" src="./js/item3d.js"></script>
+</body>
+</html>
